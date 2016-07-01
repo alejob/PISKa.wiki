@@ -14,12 +14,12 @@ As root
 * Install Opam (in Ubuntu 14.04, for other OS visit http://opam.ocaml.org/doc/Install.html)
 
     `add-apt-repository ppa:avsm/ppa` 
-    (in  Ubuntu 16.04 edit /etc/apt/sources.list adding "deb http://ppa.launchpad.net/avsm/ppa/ubuntu wily main")
+    (in  Ubuntu 16.04 edit /etc/apt/sources.list adding `deb http://ppa.launchpad.net/avsm/ppa/ubuntu wily main`)
 
     `apt-get update`
 
     `apt-get install opam camplp4 camlp4-extra`
-    (in Ubuntu 16.04, install opam, camlp4 and camlp4-extra utilizing Synaptic: Select "Origin" and then "LP-PPA-avsm/wily)
+    (in Ubuntu 16.04, install opam, camlp4 and camlp4-extra utilizing Synaptic: Select "Origin" and then `LP-PPA-avsm/wily`)
 
     `apt-get install ocaml ocaml-native-compilers m4`
     (in Ubuntu 16.04 do `apt-get install ocaml-native-compilers m4`; install OCaml using opam)
