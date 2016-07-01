@@ -7,21 +7,26 @@ homogeneous space. PISKa is highly scalable due to it MPI implementation, what a
 
 ## Installation
 
-To install follow the nexts steps:
+To install follow the next steps:
 
 As root
  
 * Install Opam (in Ubuntu 14.04, for other OS visit http://opam.ocaml.org/doc/Install.html)
 
-    `add-apt-repository ppa:avsm/ppa`
+    `add-apt-repository ppa:avsm/ppa` 
+    (in  Ubuntu 16.04 edit /etc/apt/sources.list adding "deb http://ppa.launchpad.net/avsm/ppa/ubuntu wily main")
 
     `apt-get update`
 
-    `apt-get install ocaml ocaml-native-compilers camlp4-extra opam m4`
+    `apt-get install opam camplp4 camlp4-extra`
+    (in Ubuntu 16.04, install opam, camlp4 and camlp4-extra utilizing Synaptic: Select "Origin" and then "LP-PPA-avsm/wily)
 
-* and now the nexts packages 
+    `apt-get install ocaml ocaml-native-compilers m4`
+    (in Ubuntu 16.04 do `apt-get install ocaml-native-compilers m4`; install OCaml using opam)
 
- `aptitude install libopenmpi1.6`
+* and now the next packages 
+
+ `aptitude install libopenmpi1.6` (In Ubuntu 16.04, install the most recent version, e.g., libopenmpi1.10)
 
  `aptitude install openmpi-bin`
 
@@ -32,7 +37,7 @@ Now, NOT as root
 
 * `opam config env`
 
-* `opam install mpi`
+* `opam install mpi` (do NOT as root; if done with sudo, change ~/.opam/4.02.1/lib/mpi ownership with chown)
 
 * `make` in PISKa directory
 
@@ -41,7 +46,9 @@ This should produce PISKa binaries. You will need your own plotting program (lik
 If `make` doesn't works (Error: Unbound module Mpi), you should change
 the path in the Makefile to aims to OCaml mpi, ie,
 
-`OCAMLOPT = $(OCAMLBINPATH)ocamlopt.opt -I PATH_TO_YOUR_OPAM_MPI/.opam/SOMETHING/lib/mpi  unix.cmxa mpi.cmxa str.cmxa #-p #-g -ccopt -g -ccopt -pg` 
+`OCAMLOPT = $(OCAMLBINPATH)ocamlopt.opt -I **PATH_TO_YOUR_OPAM_MPI/.opam/SOMETHING/lib/mpi** unix.cmxa mpi.cmxa str.cmxa #-p #-g -ccopt -g -ccopt -pg` 
+
+`OCAMLOPT = $(OCAMLBINPATH)ocamlopt.opt -I **~/.opam/4.02.1/lib/mpi** unix.cmxa mpi.cmxa str.cmxa #-p #-g -ccopt -g -ccopt -pg`
 
 and run `make` again.
 
@@ -52,7 +59,7 @@ If you are reinstalling just run:
 
 Now that PISKa is working you can put it in /usr/bin/ directory, so, as root:
 
-`cp PISKa /usr/bin/`
+`cp PISKa /usr/bin/` (or a symlink, as root, using ln -s /PISKa-dir/PISKa in /usr/bin/)
 
 ## Usage
 
