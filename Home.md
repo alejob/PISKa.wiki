@@ -13,25 +13,34 @@ As root
  
 * Install opam (for other OS visit http://opam.ocaml.org/doc/Install.html)
 
-    Ubuntu 14.04
+    Ubuntu 14.04:
+
     `add-apt-repository ppa:avsm/ppa`
+
     `apt-get update`
+
     `apt-get install opam camplp4 camlp4-extra`
+
     `apt-get install ocaml ocaml-native-compilers m4`
 
-    Ubuntu 16.04
+    Ubuntu 16.04:
+
     `apt-get install opam ocaml-native-compilers m4`
 
 * and now the next packages 
 
  `aptitude install openmpi-bin`
+
  `aptitude install libopenmpi1.6` (In Ubuntu 16.04, install the most recent version, e.g., libopenmpi1.10)
+
  `aptitude install libopenmpi-dev`
 
-Now, NOT as root install OCaml, with 
+Now, NOT as root install OCaml and mpi, with 
 
 * `opam init`
+
 * `opam install ocamlbuild mpi`
+
 * `make` in PISKa directory
 
 This should produce PISKa binaries. You will need your own plotting program (like gnuplot) to visualize curves.
