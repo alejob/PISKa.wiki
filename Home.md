@@ -11,34 +11,27 @@ To install follow the next steps:
 
 As root
  
-* Install Opam (in Ubuntu 14.04, for other OS visit http://opam.ocaml.org/doc/Install.html)
+* Install opam (for other OS visit http://opam.ocaml.org/doc/Install.html)
 
-    `add-apt-repository ppa:avsm/ppa` 
-    (in  Ubuntu 16.04 edit /etc/apt/sources.list adding `deb http://ppa.launchpad.net/avsm/ppa/ubuntu wily main`)
-
+    Ubuntu 14.04
+    `add-apt-repository ppa:avsm/ppa`
     `apt-get update`
-
     `apt-get install opam camplp4 camlp4-extra`
-    (in Ubuntu 16.04, install opam, camlp4 and camlp4-extra utilizing Synaptic: Select "Origin" and then `LP-PPA-avsm/wily`)
-
     `apt-get install ocaml ocaml-native-compilers m4`
-    (in Ubuntu 16.04 do `apt-get install ocaml-native-compilers m4`; install OCaml using opam)
+
+    Ubuntu 16.04
+    `apt-get install opam ocaml-native-compilers m4`
 
 * and now the next packages 
 
- `aptitude install libopenmpi1.6` (In Ubuntu 16.04, install the most recent version, e.g., libopenmpi1.10)
-
  `aptitude install openmpi-bin`
-
+ `aptitude install libopenmpi1.6` (In Ubuntu 16.04, install the most recent version, e.g., libopenmpi1.10)
  `aptitude install libopenmpi-dev`
 
-Now, NOT as root
-*  Install OCaml, with `opam init --comp 4.02.1`
+Now, NOT as root install OCaml, with 
 
-* `opam config env`
-
-* `opam install mpi` (do NOT as root; if done with sudo, change ~/.opam/4.02.1/lib/mpi ownership with chown)
-
+* `opam init`
+* `opam install ocamlbuild mpi`
 * `make` in PISKa directory
 
 This should produce PISKa binaries. You will need your own plotting program (like gnuplot) to visualize curves.
@@ -46,9 +39,7 @@ This should produce PISKa binaries. You will need your own plotting program (lik
 If `make` doesn't works (Error: Unbound module Mpi), you should change
 the path in the Makefile to aims to OCaml mpi, ie,
 
-`OCAMLOPT = $(OCAMLBINPATH)ocamlopt.opt -I PATH_TO_YOUR_OPAM_MPI/.opam/SOMETHING/lib/mpi unix.cmxa mpi.cmxa str.cmxa #-p #-g -ccopt -g -ccopt -pg` 
-
-`OCAMLOPT = $(OCAMLBINPATH)ocamlopt.opt -I ~/.opam/4.02.1/lib/mpi unix.cmxa mpi.cmxa str.cmxa #-p #-g -ccopt -g -ccopt -pg`
+`OCAMLOPT = $(OCAMLBINPATH)ocamlopt.opt -I PATH_TO_YOUR_OPAM_MPI/.opam/SOMETHING/lib/mpi unix.cmxa mpi.cmxa str.cmxa #-p #-g -ccopt -g -ccopt -pg`
 
 and run `make` again.
 
