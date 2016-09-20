@@ -41,7 +41,7 @@ Now, NOT as root install OCaml and mpi, with
 
 * `opam switch 4.02.3`
 
-* `eval \`opam config env\``
+* eval `opam config env`
 
 * `opam install ocamlbuild mpi`
 
