@@ -3,7 +3,7 @@
 PISKa is a Parallel Implementation of Spatial Kappa, based on 
 KaSim, a stochastic simulator for rule-based models. With PISKa you can create 'compartments' connected
 by 'links', and create 'transports' instructions among 'compartments'. This is useful when you have a non
-homogeneous space. PISKa is highly scalable due to it MPI implementation, what allow you to create many compartments and run your simulation in many cores.
+homogeneous space. PISKa is highly scalable due to its MPI implementation, which allows you to create many compartments and run your simulation in many cores.
 
 ## Installation
 
@@ -11,39 +11,28 @@ To install follow the next steps:
 
 As root
  
-* Install opam (for other OS visit http://opam.ocaml.org/doc/Install.html)
-
-    Ubuntu 14.04:
+* Install Opam (in Ubuntu 14.04, for other OS visit http://opam.ocaml.org/doc/Install.html)
 
     `add-apt-repository ppa:avsm/ppa`
 
     `apt-get update`
 
-    `apt-get install opam camplp4 camlp4-extra`
-
-    `apt-get install ocaml ocaml-native-compilers m4`
-
-    Ubuntu 16.04:
-
-    `apt-get install opam ocaml-native-compilers m4`
+    `apt-get install ocaml ocaml-native-compilers camlp4-extra opam m4`
 
 * and now the next packages 
 
- `aptitude install openmpi-bin`
+ `aptitude install libopenmpi1.6`
 
- `aptitude install libopenmpi1.6` (In Ubuntu 16.04, install the most recent version, e.g., libopenmpi1.10)
+ `aptitude install openmpi-bin`
 
  `aptitude install libopenmpi-dev`
 
-Now, NOT as root install OCaml and mpi, with 
+Now, NOT as root
+*  Install OCaml, with `opam init --comp 4.02.1`
 
-* `opam init`
+* `opam config env`
 
-* `opam switch 4.02.3`
-
-* `eval ``opam config env`
-
-* `opam install ocamlbuild mpi`
+* `opam install mpi`
 
 * `make` in PISKa directory
 
@@ -52,7 +41,7 @@ This should produce PISKa binaries. You will need your own plotting program (lik
 If `make` doesn't works (Error: Unbound module Mpi), you should change
 the path in the Makefile to aims to OCaml mpi, ie,
 
-`OCAMLOPT = $(OCAMLBINPATH)ocamlopt.opt -I ~/.opam/4.02.3/lib/mpi unix.cmxa mpi.cmxa str.cmxa #-p #-g -ccopt -g -ccopt -pg`
+`OCAMLOPT = $(OCAMLBINPATH)ocamlopt.opt -I PATH_TO_YOUR_OPAM_MPI/.opam/SOMETHING/lib/mpi  unix.cmxa mpi.cmxa str.cmxa #-p #-g -ccopt -g -ccopt -pg` 
 
 and run `make` again.
 
@@ -63,7 +52,7 @@ If you are reinstalling just run:
 
 Now that PISKa is working you can put it in /usr/bin/ directory, so, as root:
 
-`cp PISKa /usr/bin/` (or a symlink, as root, using ln -s /PISKa-dir/PISKa in /usr/bin/)
+`cp PISKa /usr/bin/`
 
 ## Usage
 
