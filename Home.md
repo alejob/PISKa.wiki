@@ -217,7 +217,7 @@ http://www.kappalanguage.org/syntax.html
 and you can also read the KaSim manual [here in pdf](https://github.com/Kappa-Dev/KaSim/releases/download/v3.5-190914/KaSim_manual_3_5.pdf) or [here in html](http://dev.executableknowledge.org/docs/KaSim-manual-master/KaSim_manual.htm).
 
 ##Example
-Here we present a little and simple example of PISKa. It represent how an infection is spread in a population, with no control. This is a incomplete model, but it useful to understand how to implement something in PISKa. For a complete model visit the folder [PISKa/models/predator/](https://github.com/naxo100/PISKa/tree/master/models/predator) in the source code.
+Here we present a little and simple example of PISKa. It represent how an infection is spread in a population, with no control. This is an incomplete model, but it is useful to understand how to implement something in PISKa. For a complete model visit the folder [PISKa/models/predator/](https://github.com/naxo100/PISKa/tree/master/models/predator) in the source code.
 
     #We create 2 cities, the first with volume 1 and the second with volume 2
     %compartment: 'cityA' 1 
@@ -227,7 +227,7 @@ Here we present a little and simple example of PISKa. It represent how an infect
     %link: 'highway' 'cityA' <-> 'cityB' $1
 
     #We define who can transport between cities and how often. In this case all persons
-    #can travel between cityA and cityB by the link 'highway', with a rate of 0.01
+    #can travel between cityA and cityB through the link 'highway', with a rate of 0.01
     %transport: 'highway' person() @ 0.01
 
     #We create an agent person with a site 's' (it can be any letter) with states 
